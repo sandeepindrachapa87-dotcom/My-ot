@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY OT CHART 2026</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --accent-color: #ff9f43;
+            --amount-color: #4cd137;
+            --danger-color: #ff6b6b;
+            --border-color: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .form-card {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: #2d2d2d;
+            color: #ffffff;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .shift-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 5px;
+        }
+
+        .shift-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 16px !important;
+            color: #ffffff !important;
+        }
+
+        .shift-label input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-color);
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .row .form-group {
+            flex: 1;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--accent-color);
+            border: none;
+            border-radius: 8px;
+            color: #000000;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:active {
+            background-color: #e08b35;
+        }
+
+        /* Summary Card with Grid for Hours and Amount */
+        .summary-card {
+            background-color: #252525;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--accent-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .summary-box {
+            flex: 1;
+            text-align: center;
+        }
+
+        .summary-box:first-child {
+            border-right: 1px solid #333;
+        }
+
+        .summary-card h3 {
+            margin: 0;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .summary-card .total-hours {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-top: 5px;
+        }
+
+        .summary-card .total-amount {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--amount-color);
+            margin-top: 5px;
+        }
+
+        .ot-list {
+            margin-top: 10px;
+        }
+
+        .ot-card {
+            background-color: var(--card-bg);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .ot-card-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #2d2d2d;
+            padding-bottom: 8px;
+            margin-bottom: 8px;
+            align-items: center;
+        }
+
+        .ot-date {
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .ot-badge {
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 6px;
+            font-weight: normal;
+        }
+
+        .badge-day {
+            background-color: #ff9f43;
+            color: #000000;
+        }
+
+        .badge-night {
+            background-color: #9c88ff;
+            color: #ffffff;
+        }
+
+        .header-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 2px;
+        }
+
+        .ot-hours {
+            font-weight: bold;
+            color: var(--accent-color);
+            background-color: rgba(255, 159, 67, 0.1);
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .ot-card-amount {
+            font-size: 13px;
+            color: var(--amount-color);
+            font-weight: 500;
+        }
+
+        .ot-card-body {
+            font-size: 14px;
+            color: var(--text-color);
+            line-height: 1.4;
+            padding-right: 70px; /* Leave space for delete button */
+        }
+
+        .ot-time-range {
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .delete-btn {
+            position: absolute;
+            right: 15px;
+            bottom: 15px;
+            background-color: transparent;
+            color: var(--danger-color);
+            border: 1px solid var(--danger-color);
+            padding: 5px 10px;
+            font-size: 12px;
+            border-radius: 5px;
+            width: auto;
+        }
+
+        .no-data {
+            text-align: center;
+            color: var(--text-muted);
+            margin-top: 30px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2 id="mainHeading">MY OT CHART 2026 - JUNE</h2>
+
+    <div class="summary-card">
+        <div class="summary-box">
+            <h3>මුළු පැය ගණන</h3>
+            <div class="total-hours" id="totalHours">0.00h</div>
+        </div>
+        <div class="summary-box">
+            <h3>මුළු උපයාගැනීම</h3>
+            <div class="total-amount" id="totalAmount">Rs. 0.00</div>
+        </div>
+    </div>
+
+    <div class="form-card">
+        <div class="form-group">
+            <label>දිනය</label>
+            <input type="date" id="otDate" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label>වැඩ මුරය (Shift)</label>
+            <div class="shift-container">
+                <label class="shift-label">
+                    <input type="radio" name="otShift" value="Day" checked> Day
+                </label>
+                <label class="shift-label">
+                    <input type="radio" name="otShift" value="Night"> Night
+                </label>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label>සිට (උදා: 06.30)</label>
+                <input type="text" id="otFrom" class="form-control" placeholder="06.30" required>
+            </div>
+            <div class="form-group">
+                <label>දක්වා (උදා: 18.30)</label>
+                <input type="text" id="otTo" class="form-control" placeholder="18.30" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>පැය ගණන (උදා: 04h)</label>
+            <input type="text" id="otHoursInput" class="form-control" placeholder="උදා: 04h" required>
+        </div>
+
+        <div class="form-group">
+            <label>වැඩ විස්තරය</label>
+            <textarea id="otDesc" class="form-control" rows="2" placeholder="කල කාර්යය ඇතුලත් කරන්න..."></textarea>
+        </div>
+
+        <button onclick="addOtRecord()">ඇතුලත් කරන්න</button>
+    </div>
+
+    <div class="ot-list" id="otList"></div>
+</div>
+
+<script>
+    // Hourly rate set to 183.53
+    const HOURLY_RATE = 183.53;
+
+    let otRecords = JSON.parse(localStorage.getItem('otRecords_2026')) || [];
+
+    // Set default date to today
+    const today = new Date();
+    document.getElementById('otDate').valueAsDate = today;
+    
+    // Auto update heading month based on chosen date
+    document.getElementById('otDate').addEventListener('change', function() {
+        const months = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
+        const d = new Date(this.value);
+        if(!isNaN(d.getTime())) {
+            document.getElementById('mainHeading').innerText = `MY OT CHART 2026 - ${months[d.getMonth()]}`;
+        }
+    });
+
+    function processTypedTime(timeStr) {
+        if (!timeStr) return '';
+        let cleanStr = timeStr.replace('.', ':').trim();
+        
+        if (cleanStr.toLowerCase().includes('am') || cleanStr.toLowerCase().includes('pm')) {
+            return cleanStr.toUpperCase();
+        }
+
+        let parts = cleanStr.split(':');
+        let hours = parseInt(parts[0], 10);
+        let minutes = parts[1] ? parseInt(parts[1], 10) : 0;
+
+        if (isNaN(hours)) return cleanStr;
+
+        const ampm = hours >= 12 ? 'PM' : 'AM';
+        const strHours = hours.toString().padStart(2, '0');
+        const strMinutes = minutes.toString().padStart(2, '0');
+        
+        return `${strHours}:${strMinutes} ${ampm}`;
+    }
+
+    function addOtRecord() {
+        const date = document.getElementById('otDate').value;
+        const shift = document.querySelector('input[name="otShift"]:checked').value;
+        const fromTimeRaw = document.getElementById('otFrom').value.trim();
+        const toTimeRaw = document.getElementById('otTo').value.trim();
+        let hoursInputText = document.getElementById('otHoursInput').value.trim();
+        const desc = document.getElementById('otDesc').value;
+
+        if (!date || !fromTimeRaw || !toTimeRaw || !hoursInputText) {
+            alert('කරුණාකර සියලුම විස්තර සහ පැය ගණන ඇතුලත් කරන්න.');
+            return;
+        }
+
+        if (!hoursInputText.toLowerCase().endsWith('h')) {
+            hoursInputText += 'h';
+        }
+
+        const numericHours = parseFloat(hoursInputText) || 0;
+
+        const record = {
+            id: Date.now(),
+            date: date,
+            shift: shift,
+            from: processTypedTime(fromTimeRaw),
+            to: processTypedTime(toTimeRaw),
+            hoursText: hoursInputText,
+            hoursNum: numericHours,
+            desc: desc || '-'
+        };
+
+        otRecords.push(record);
+        
+        otRecords.sort((a, b) => {
+            const dateDiff = new Date(a.date) - new Date(b.date);
+            if (dateDiff !== 0) return dateDiff;
+            return a.shift === 'Day' ? -1 : 1; 
+        });
+
+        saveAndRender();
+
+        // Clear inputs
+        document.getElementById('otFrom').value = '';
+        document.getElementById('otTo').value = '';
+        document.getElementById('otHoursInput').value = '';
+        document.getElementById('otDesc').value = '';
+    }
+
+    function deleteRecord(id) {
+        if(confirm('මේ වාර්තාව මකා දැමීමට අවශ්‍යද?')) {
+            otRecords = otRecords.filter(record => record.id !== id);
+            saveAndRender();
+        }
+    }
+
+    function saveAndRender() {
+        localStorage.setItem('otRecords_2026', JSON.stringify(otRecords));
+        renderRecords();
+    }
+
+    function renderRecords() {
+        const listContainer = document.getElementById('otList');
+        const totalHoursContainer = document.getElementById('totalHours');
+        const totalAmountContainer = document.getElementById('totalAmount');
+        
+        listContainer.innerHTML = '';
+        let totalHours = 0;
+
+        if (otRecords.length === 0) {
+            listContainer.innerHTML = '<div class="no-data">තවමත් දත්ත ඇතුලත් කර නැත.</div>';
+            totalHoursContainer.innerText = '0.00h';
+            totalAmountContainer.innerText = 'Rs. 0.00';
+            return;
+        }
+
+        otRecords.forEach(record => {
+            const currentNum = record.hoursNum !== undefined ? record.hoursNum : (parseFloat(record.hours) || 0);
+            totalHours += currentNum;
+            
+            // Calculate individual card amount
+            const cardAmount = currentNum * HOURLY_RATE;
+
+            const shiftBadgeClass = record.shift === 'Night' ? 'badge-night' : 'badge-day';
+            const shiftText = record.shift || 'Day';
+
+            const card = document.createElement('div');
+            card.className = 'ot-card';
+            card.innerHTML = `
+                <div class="ot-card-header">
+                    <span class="ot-date">
+                        ${record.date} 
+                        <span class="ot-badge ${shiftBadgeClass}">${shiftText}</span>
+                    </span>
+                    <div class="header-right">
+                        <span class="ot-hours">${record.hoursText || record.hours + 'h'}</span>
+                        <span class="ot-card-amount">Rs. ${cardAmount.toFixed(2)}</span>
+                    </div>
+                </div>
+                <div class="ot-card-body">
+                    <div class="ot-time-range"><b>වේලාව:</b> ${record.from} සිට ${record.to} දක්වා</div>
+                    <div><b>විස්තරය:</b> ${record.desc}</div>
+                </div>
+                <button class="delete-btn" onclick="deleteRecord(${record.id})">මකන්න</button>
+            `;
+            listContainer.appendChild(card);
+        });
+
+        // Update top summary cards
+        totalHoursContainer.innerText = totalHours.toFixed(2) + 'h';
+        
+        const finalAmount = totalHours * HOURLY_RATE;
+        totalAmountContainer.innerText = 'Rs. ' + finalAmount.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    }
+
+    renderRecords();
+</script>
+
+</body>
+</html>
